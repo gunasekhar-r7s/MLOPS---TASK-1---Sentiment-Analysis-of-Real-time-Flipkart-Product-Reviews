@@ -1,105 +1,150 @@
-# Flipkart Sentiment Analysis using Machine Learning
+📊 Sentiment Analysis of Real-time Flipkart Product Reviews
 
-This project performs sentiment analysis on real-time Flipkart product reviews. The goal is to classify customer reviews as **Positive** or **Negative** using Machine Learning and Natural Language Processing (NLP).
+This project performs sentiment analysis on Flipkart product reviews using Machine Learning and deploys the trained model as a web application using Flask on AWS EC2.  
+It classifies customer reviews as Positive or Negative to understand customer satisfaction and pain points. 
 
-The project uses reviews of the product **YONEX MAVIS 350 Nylon Shuttle** scraped from Flipkart.
+🔍 Project Objective
 
----
+To analyze customer feedback from Flipkart and:
 
-## 📌 Project Objectives
-- Analyze customer feedback from Flipkart.
-- Classify reviews into Positive or Negative.
-- Understand customer satisfaction and dissatisfaction.
-- Build a web app for real-time sentiment prediction.
+Predict whether a review is Positive or Negative
 
----
+Identify dissatisfaction trends
 
-## 📂 Dataset
-The dataset contains thousands of Flipkart product reviews with:
-- Reviewer Name  
-- Review Title  
-- Review Text  
-- Ratings  
-- Up Votes & Down Votes  
-- Place of Review  
+Provide a real-time sentiment prediction web app
 
-Ratings were converted into sentiment:
-- 4,5 → Positive  
-- 1,2 → Negative  
-- 3 → Neutral (removed)
+📁 Dataset
 
----
+The dataset contains 8,518 real Flipkart reviews of the product:
 
-## ⚙️ Technologies Used
-- Python  
-- Pandas & NumPy  
-- NLTK  
-- Scikit-learn  
-- TF-IDF Vectorizer  
-- Logistic Regression  
-- Flask (Web App)  
-- HTML & CSS  
-- GitHub  
+Yonex Mavis 350 Nylon Shuttle
 
----
+Each record includes:
 
-## 🔍 Workflow
-1. Load Flipkart review data  
-2. Clean and preprocess text  
-3. Convert text into numeric features using TF-IDF  
-4. Train Machine Learning model  
-5. Evaluate using F1-score  
-6. Build Flask web application  
-7. Predict sentiment in real-time  
+Reviewer Name
 
----
+Review Title
 
-## 🚀 How to Run the Project
+Review Text
 
-### Step 1 – Install required libraries
+Rating
 
-pip install pandas numpy nltk scikit-learn flask
+Location
 
-### Step 2 – Train the model
+Upvotes & Downvotes
 
+Date
+
+⚙️ Technologies Used         
+Category	Tools       
+Language	Python       
+Libraries	Pandas, Scikit-Learn, NLTK        
+NLP	TF-IDF, Stopwords, Lemmatization        
+ML Model	Logistic Regression         
+Web App	Flask        
+Deployment	AWS EC2      
+Version Control	GitHub   
+🧠 Machine Learning Workflow     
+
+Data Loading & Exploration
+
+Text Cleaning
+
+Remove punctuation
+
+Lowercasing
+
+Stopword removal
+
+Text Vectorization
+
+TF-IDF Vectorizer
+
+Model Training
+
+Logistic Regression
+
+Model Evaluation
+
+F1-Score
+
+Model Saving
+
+model.pkl
+
+tfidf.pkl
+
+Web Application
+
+Cloud Deployment
+
+🗂 Project Structure
+Sentiment Analysis of Real-time Flipkart Product Reviews
+│
+├── app.py                # Flask app
+├── train_model.py        # Model training script
+├── data.csv              # Flipkart reviews
+├── model.pkl             # Trained ML model
+├── tfidf.pkl             # TF-IDF vectorizer
+├── templates/
+│   └── index.html
+├── static/
+│   └── style.css
+└── README.md
+
+🚀 How to Run Locally
+1️⃣ Install dependencies
+pip install flask pandas scikit-learn joblib nltk
+
+2️⃣ Download NLTK stopwords
+
+>>> import nltk
+>>> nltk.download('stopwords')
+
+3️⃣ Train the model
 python train_model.py
 
-This creates:
-- `model.pkl`
-- `tfidf.pkl`
-
-### Step 3 – Run the web app
-
+4️⃣ Run the Flask app
 python app.py
 
-Open browser:    
-http://127.0.0.1:5000/  
+
+Open in browser:
+
+http://127.0.0.1:5000
+
+🌐 Live Deployment (AWS)
+
+The application is deployed on AWS EC2 and runs continuously using Flask.   
+http://13.60.22.48:5000
+
+Users can:
+
+Enter any review
+
+Get instant Positive / Negative sentiment
+
+🧪 Example Input
+"The product quality is very poor and it broke in two days."
 
 
-Enter a review and get sentiment.
+Output:
 
----
+Negative Review
 
-## 🎯 Output
-The web app shows:
-- 😊 Positive Review  
-- 😡 Negative Review  
+📈 Why this Project is Important
 
-based on the user input.
+Real-world data
 
----
+Machine Learning
 
-## 📎 Future Enhancements
-- Use Deep Learning (LSTM / BERT)
-- Add product-wise sentiment analysis
-- Deploy on AWS
+Natural Language Processing
 
----
+Cloud deployment
 
-## 👤 Author
-**Gunasekhar** 
+Production-ready system
 
----
+This is not just a model — it is a complete end-to-end ML application.
 
-## ⭐ If you like this project, give it a star!
+👨‍💻 Author
 
+Gunasekhar
